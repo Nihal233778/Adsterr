@@ -513,20 +513,24 @@
   // 8. SOTA ADS INITIALIZATION
   // =====================================
 
-  const SOTA_TOKEN = "sota_YOUR_API_TOKEN"; // <-- Replace with your real token
+  const SOTA_TOKEN = "sota_WmqfyIJv0aP8q9QudQ2xyC8Zdq7lUMy0zDk_SXomsJM";
+
+  let sotaInitialized = false;
 
   function initializeSota() {
 
     const status = $("sota-status");
 
-    if (!window.SotaAds) {
+    if (sotaInitialized) return;
+
+    if (!window.SotaAds || typeof window.SotaAds.init !== "function") {
       status.textContent = "Sota SDK not loaded. Check network and script URL.";
       console.error("SotaAds SDK unavailable");
       return;
     }
 
-    if (!SOTA_TOKEN || SOTA_TOKEN === "sota_YOUR_API_TOKEN") {
-      status.textContent = "⚠️ Please set your Sota token in the script.";
+    if (!SOTA_TOKEN) {
+      status.textContent = "⚠️ Missing Sota token.";
       return;
     }
 
@@ -537,6 +541,8 @@
         api: "https://adsota.io",
         auto: true
       });
+
+      sotaInitialized = true;
 
       status.textContent =
         "✅ Sota initialized. Automatic banner ads will appear.";
@@ -617,4 +623,3 @@
 
 </body>
 </html>
-    
